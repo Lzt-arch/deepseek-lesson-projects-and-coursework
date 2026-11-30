@@ -1,0 +1,24 @@
+{
+  "formal_successful_stages": {
+    "run_dpd": 10,
+    "train_dpd": 10,
+    "train_pa": 5
+  },
+  "formal_epochs": 100,
+  "formal_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "reloaded_checkpoint_checks": 15,
+  "max_reload_metric_difference_dB": 1.682665445201792e-05,
+  "PDF_pages": 29,
+  "PPT_slides": 17,
+  "PPT_sha256": "0ab3d5866bf07da2862397e79dfe371d0b83daed01eba99c27e77c8c323fc8e4",
+  "browser_learning_chain": "PA, DPD, export, evaluation all completed through UI; seed42 one-epoch smoke check isolated from formal results",
+  "learning_smoke_directory": "C:\\Users\\A\\Desktop\\OpenDPD课前汇报资料\\03_完整实验与汇报_20260924\\learning_runs\\20260924_200225_098300",
+  "RF_measurement_completed": false,
+  "FPGA_deployment_completed": false
+}

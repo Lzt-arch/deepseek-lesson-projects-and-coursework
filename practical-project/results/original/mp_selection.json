@@ -1,0 +1,25 @@
+{
+  "forward": {
+    "order": 9,
+    "memory": 9,
+    "ridge": 1e-08,
+    "real_parameters": 90,
+    "val_PA_NMSE_dB": -31.339892544258376,
+    "val_DPD_ACPR_AVG_dBc": -50.38968189274492,
+    "val_DPD_NMSE_dB": -34.217048614998056
+  },
+  "inverse": {
+    "order": 9,
+    "memory": 3,
+    "ridge": 1e-08,
+    "real_parameters": 30,
+    "val_PA_NMSE_dB": -28.620156475049555,
+    "val_DPD_ACPR_AVG_dBc": -51.38557681672694,
+    "val_DPD_NMSE_dB": -32.35114820129247
+  },
+  "seconds": 2.562112808227539,
+  "selection": "Forward: validation NMSE. Inverse: mean L/R validation ACPR in seed0 DGRU PA. No test selection.",
+  "method": "Complex odd-order memory polynomial, standardized ridge least squares. One-shot indirect learning from y/G to x. No additional RF measurement iteration.",
+  "grid_count": 48,
+  "normal_equation": "Solve (Z^H Z / N + alpha I)c=Z^H target/N; Z columns RMS-normalized."
+}

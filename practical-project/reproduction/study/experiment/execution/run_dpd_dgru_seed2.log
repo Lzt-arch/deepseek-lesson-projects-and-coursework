@@ -1,0 +1,12 @@
+::: Are Deterministic Algorithms Enabled:  False
+--------------------------------------------------------------------
+####################################################################################################
+# Step: Run DPD                                                                                    #
+####################################################################################################
+::: Available GPUs: 1
+::: Using GPU 0:   NVIDIA GeForce RTX 4060 Laptop GPU
+--------------------------------------------------------------------
+::: Number of PA Model Parameters:  486
+::: Number of DPD Model Parameters:  486
+::: Number of Network Parameters:  486
+DPD outputs saved to the ./dpd_out folder.

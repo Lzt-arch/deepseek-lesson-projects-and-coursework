@@ -1,0 +1,28 @@
+{
+  "smoke_only": true,
+  "protocol": "continuous-held-out-v1; fresh zero state at test start; no state resets between 2560-point metric segments",
+  "gain_from_training_only": 2.5208089983008746,
+  "test_rows": 7680,
+  "PA_checkpoint": "C:\\Users\\A\\Desktop\\OpenDPD课前汇报资料\\OpenDPD\\save\\DPA_200MHz\\train_pa\\PA_S_90_M_DGRU_H_8_F_50_P_486.pt",
+  "DPD_checkpoint": "C:\\Users\\A\\Desktop\\OpenDPD课前汇报资料\\OpenDPD\\save\\DPA_200MHz\\train_dpd\\PA_S_90_M_DGRU_H_8_F_50\\DPD_S_90_M_DGRU_H_8_F_50_P_486.pt",
+  "PA_model_NMSE_vs_measured_dB": -10.621811796936724,
+  "no_DPD_simulated": {
+    "NMSE_to_linear_target_dB": -8.758444184423722,
+    "EVM_dB": -10.808706634341306,
+    "ACPR_left_dBc": -15.773004996572864,
+    "ACPR_right_dBc": -14.845911091943432
+  },
+  "with_DPD_simulated": {
+    "NMSE_to_linear_target_dB": -9.009598094960849,
+    "EVM_dB": -11.77585346208568,
+    "ACPR_left_dBc": -14.233373711463255,
+    "ACPR_right_dBc": -12.167992215506034
+  },
+  "no_DPD_measured_reference": {
+    "NMSE_to_linear_target_dB": -10.916257641954724,
+    "EVM_dB": -11.605932658414854,
+    "ACPR_left_dBc": -31.307342895537143,
+    "ACPR_right_dBc": -29.9075942787345
+  },
+  "note": "With-DPD output is simulated, not measured. One-epoch smoke results cannot establish paper performance."
+}

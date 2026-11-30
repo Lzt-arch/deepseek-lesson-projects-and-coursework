@@ -1,0 +1,44 @@
+::: Are Deterministic Algorithms Enabled:  False
+--------------------------------------------------------------------
+####################################################################################################
+# Step: Train DPD                                                                                  #
+####################################################################################################
+::: Available GPUs: 1
+::: Using GPU 0:   NVIDIA GeForce RTX 4060 Laptop GPU
+--------------------------------------------------------------------
+::: Number of PA Model Parameters:  486
+::: DPD Model:  CoreModel(
+  (backbone): DGRU(
+    (rnn): GRU(6, 8, batch_first=True)
+    (fc_out): Linear(in_features=14, out_features=2, bias=True)
+    (fc_hid): Linear(in_features=8, out_features=8, bias=True)
+  )
+)
+::: Number of DPD Model Parameters:  486
+::: Best Model Save Path:  ./save\DPA_200MHz\train_dpd\PA_S_90_M_DGRU_H_8_F_50\DPD_S_90_M_DGRU_H_8_F_50_P_486.pt
+::: Log-History     Path:  ./log\DPA_200MHz\train_dpd\PA_S_90_M_DGRU_H_8_F_50\history\DPD_S_90_M_DGRU_H_8_F_50_P_486.csv
+::: Log-Best        Path:  ./log\DPA_200MHz\train_dpd\PA_S_90_M_DGRU_H_8_F_50\best\DPD_S_90_M_DGRU_H_8_F_50_P_486.csv
+Starting training...
+  0%|          | 0/360 [00:00<?, ?it/s][OpenDPD] CUDA replay enabled for forward, backward and clipping; optimizer unchanged.
+  0%|          | 1/360 [00:00<01:55,  3.11it/s] 42%|████▎     | 153/360 [00:00<00:00, 468.91it/s] 86%|████████▌ | 309/360 [00:00<00:00, 800.62it/s]100%|██████████| 360/360 [00:00<00:00, 483.94it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 440.39it/s]
+     General Information             Training Metrics        
+┌──────────────┬────────────┐ ┌──────────────┬──────────────┐
+│ Metric       │ Value      │ │ Metric       │ Value        │
+├──────────────┼────────────┤ ├──────────────┼──────────────┤
+│ BACKBONE     │ dgru       │ │ TRAIN_LOSS   │ 0.11982106   │
+│ BATCH_SIZE   │ 64         │ │ VAL_ACLR_AVG │ -13.07671524 │
+│ EPOCH        │ 0          │ │ VAL_ACLR_L   │ -14.37670227 │
+│ FRAME_LENGTH │ 50         │ │ VAL_ACLR_R   │ -11.77672821 │
+│ HIDDEN_SIZE  │ 8          │ │ VAL_EVM      │ -11.71754624 │
+│ LR           │ 0.00100000 │ │ VAL_LOSS     │ 0.04999632   │
+│ N_EPOCH      │ 1          │ │ VAL_NMSE     │ -8.87674     │
+│ N_PARAM      │ 972        │ └──────────────┴──────────────┘
+│ TIME:        │ 0.02404690 │                                
+└──────────────┴────────────┘                                
+>>> saving best model (-13.07671524288023 -> -13.07671524288023 ACLR_AVG) from 
+epoch 0 to 
+./save\DPA_200MHz\train_dpd\PA_S_90_M_DGRU_H_8_F_50\DPD_S_90_M_DGRU_H_8_F_50_P_4
+86.pt
+Training Completed...
+ 

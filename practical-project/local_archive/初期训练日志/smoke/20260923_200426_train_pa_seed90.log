@@ -1,0 +1,34 @@
+::: Are Deterministic Algorithms Enabled:  False
+--------------------------------------------------------------------
+####################################################################################################
+# Step: Train PA                                                                                   #
+####################################################################################################
+::: Available GPUs: 1
+::: Using GPU 0:   NVIDIA GeForce RTX 4060 Laptop GPU
+--------------------------------------------------------------------
+::: Number of PA Model Parameters:  486
+::: Best Model Save Path:  ./save\DPA_200MHz\train_pa\PA_S_90_M_DGRU_H_8_F_50_P_486.pt
+::: Log-History     Path:  ./log\DPA_200MHz\train_pa\history\PA_S_90_M_DGRU_H_8_F_50_P_486.csv
+::: Log-Best        Path:  ./log\DPA_200MHz\train_pa\best\PA_S_90_M_DGRU_H_8_F_50_P_486.csv
+Starting training...
+  0%|          | 0/360 [00:00<?, ?it/s][OpenDPD] CUDA replay enabled for forward, backward and clipping; optimizer unchanged.
+  0%|          | 1/360 [00:01<07:07,  1.19s/it] 46%|████▋     | 167/360 [00:01<00:01, 178.32it/s] 93%|█████████▎| 334/360 [00:01<00:00, 375.75it/s]100%|██████████| 360/360 [00:01<00:00, 254.03it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 382.24it/s]
+     General Information             Training Metrics        
+┌──────────────┬────────────┐ ┌──────────────┬──────────────┐
+│ Metric       │ Value      │ │ Metric       │ Value        │
+├──────────────┼────────────┤ ├──────────────┼──────────────┤
+│ BACKBONE     │ dgru       │ │ TRAIN_LOSS   │ 0.26292119   │
+│ BATCH_SIZE   │ 64         │ │ VAL_ACLR_AVG │ -14.67653185 │
+│ EPOCH        │ 0          │ │ VAL_ACLR_L   │ -15.08828193 │
+│ FRAME_LENGTH │ 50         │ │ VAL_ACLR_R   │ -14.26478176 │
+│ HIDDEN_SIZE  │ 8          │ │ VAL_EVM      │ -12.54296470 │
+│ LR           │ 0.00100000 │ │ VAL_LOSS     │ 0.05236259   │
+│ N_EPOCH      │ 1          │ │ VAL_NMSE     │ -10.676858   │
+│ N_PARAM      │ 486        │ └──────────────┴──────────────┘
+│ TIME:        │ 0.09370397 │                                
+└──────────────┴────────────┘                                
+>>> saving best model (-10.676857948303223 -> -10.676857948303223 NMSE) from 
+epoch 0 to ./save\DPA_200MHz\train_pa\PA_S_90_M_DGRU_H_8_F_50_P_486.pt
+Training Completed...
+ 

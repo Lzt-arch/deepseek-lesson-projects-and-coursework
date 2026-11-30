@@ -1,0 +1,15 @@
+{
+  "no_DPD": {
+    "NMSE_dB": -8.759233603240801,
+    "ACPR_L_dBc": -15.7730053593599,
+    "ACPR_R_dBc": -14.845911384993862,
+    "EVM_legacy_dB": -10.806908568894592
+  },
+  "DGRU": {
+    "NMSE_dB": -9.00805333136495,
+    "ACPR_L_dBc": -14.233371251622572,
+    "ACPR_R_dBc": -12.16799173707708,
+    "EVM_legacy_dB": -11.77484538521557
+  },
+  "protocol": "segmented 2560, fresh state per segment; simulated, not RF measured"
+}

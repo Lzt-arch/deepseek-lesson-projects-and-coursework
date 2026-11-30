@@ -1,0 +1,125 @@
+{
+  "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+  "executable": "C:\\Users\\A\\Desktop\\OpenDPD课前汇报资料\\.venv\\Scripts\\python.exe",
+  "torch": "2.5.1+cu121",
+  "cuda_runtime": "12.1",
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "git_commit": "aba888b87199d7ae7802ce931987e3aa3c951410",
+  "dataset": {
+    "train_input.csv": {
+      "rows": 23040,
+      "columns": [
+        "I",
+        "Q"
+      ],
+      "bytes": 593883,
+      "sha256": "826c9eedc545115dd0699e38284f71decd4dd690ad4089ea3d92a6b6eb745973",
+      "first_two_rows": [
+        {
+          "I": 0.044844472,
+          "Q": 0.065972122
+        },
+        {
+          "I": 0.020962585,
+          "Q": 0.052309986
+        }
+      ]
+    },
+    "train_output.csv": {
+      "rows": 23040,
+      "columns": [
+        "I",
+        "Q"
+      ],
+      "bytes": 594031,
+      "sha256": "de1feb69b584673836949c15c3da67e9b8767ce2f6aa28a166c76ee312ebd854",
+      "first_two_rows": [
+        {
+          "I": 0.103759518,
+          "Q": 0.225819757
+        },
+        {
+          "I": 0.044476909,
+          "Q": 0.193690098
+        }
+      ]
+    },
+    "val_input.csv": {
+      "rows": 7680,
+      "columns": [
+        "I",
+        "Q"
+      ],
+      "bytes": 198022,
+      "sha256": "24c84516047b3a8bc2cbc3df88c380f52a29cb0a05963495571fd7b2313e7187",
+      "first_two_rows": [
+        {
+          "I": -0.032875456,
+          "Q": 0.033968228
+        },
+        {
+          "I": -0.05248893,
+          "Q": 0.050469424
+        }
+      ]
+    },
+    "val_output.csv": {
+      "rows": 7680,
+      "columns": [
+        "I",
+        "Q"
+      ],
+      "bytes": 198016,
+      "sha256": "55e62b85fbc7b2c296f726c9f383347360bfb4f2722755fe447688215e772ad1",
+      "first_two_rows": [
+        {
+          "I": -0.113236116,
+          "Q": 0.102354891
+        },
+        {
+          "I": -0.163370763,
+          "Q": 0.171949994
+        }
+      ]
+    },
+    "test_input.csv": {
+      "rows": 7680,
+      "columns": [
+        "I",
+        "Q"
+      ],
+      "bytes": 197892,
+      "sha256": "97dce430e09119afba02a8db3b6f787194eebd9c1940996579bfda5483294197",
+      "first_two_rows": [
+        {
+          "I": 0.020894198,
+          "Q": -0.068800244
+        },
+        {
+          "I": 0.073526179,
+          "Q": -0.036218004
+        }
+      ]
+    },
+    "test_output.csv": {
+      "rows": 7680,
+      "columns": [
+        "I",
+        "Q"
+      ],
+      "bytes": 197956,
+      "sha256": "d83e2b59a310408858f596d3ff77420c8ecb05591ec583299f8c8b35a70ff477",
+      "first_two_rows": [
+        {
+          "I": 0.065427908,
+          "Q": -0.243716973
+        },
+        {
+          "I": 0.246374585,
+          "Q": -0.150459002
+        }
+      ]
+    }
+  }
+}

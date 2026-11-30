@@ -1,0 +1,38 @@
+[
+  {
+    "bits": 16,
+    "zero_IQ_samples": 0,
+    "finite_output": true,
+    "explanation": "Original DGRU computes I/amp and Q/amp. Quantized exact zero causes 0/0. Safe extension maps both phase features to 0 at zero input."
+  },
+  {
+    "bits": 12,
+    "zero_IQ_samples": 0,
+    "finite_output": true,
+    "explanation": "Original DGRU computes I/amp and Q/amp. Quantized exact zero causes 0/0. Safe extension maps both phase features to 0 at zero input."
+  },
+  {
+    "bits": 10,
+    "zero_IQ_samples": 0,
+    "finite_output": true,
+    "explanation": "Original DGRU computes I/amp and Q/amp. Quantized exact zero causes 0/0. Safe extension maps both phase features to 0 at zero input."
+  },
+  {
+    "bits": 8,
+    "zero_IQ_samples": 2,
+    "finite_output": false,
+    "explanation": "Original DGRU computes I/amp and Q/amp. Quantized exact zero causes 0/0. Safe extension maps both phase features to 0 at zero input."
+  },
+  {
+    "bits": 6,
+    "zero_IQ_samples": 24,
+    "finite_output": false,
+    "explanation": "Original DGRU computes I/amp and Q/amp. Quantized exact zero causes 0/0. Safe extension maps both phase features to 0 at zero input."
+  },
+  {
+    "bits": 4,
+    "zero_IQ_samples": 370,
+    "finite_output": false,
+    "explanation": "Original DGRU computes I/amp and Q/amp. Quantized exact zero causes 0/0. Safe extension maps both phase features to 0 at zero input."
+  }
+]

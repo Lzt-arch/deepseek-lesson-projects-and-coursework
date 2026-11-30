@@ -1,0 +1,167 @@
+[
+  {
+    "seed": 0,
+    "stage": "PA",
+    "epoch_zero_based": 98,
+    "max_metric_difference_dB": 3.680106601677835e-07,
+    "differences": {
+      "NMSE_dB": 3.680106601677835e-07,
+      "ACPR_L_dBc": 3.4011549132628716e-09,
+      "ACPR_R_dBc": 3.239364332330297e-10
+    }
+  },
+  {
+    "seed": 0,
+    "stage": "dgru",
+    "epoch_zero_based": 99,
+    "max_metric_difference_dB": 4.907347907590065e-06,
+    "differences": {
+      "NMSE_dB": 2.265175062632352e-06,
+      "ACPR_L_dBc": 4.907347907590065e-06,
+      "ACPR_R_dBc": 1.724659149715535e-06
+    }
+  },
+  {
+    "seed": 0,
+    "stage": "gru",
+    "epoch_zero_based": 99,
+    "max_metric_difference_dB": 8.300376563852296e-06,
+    "differences": {
+      "NMSE_dB": 1.0997916888300097e-06,
+      "ACPR_L_dBc": 7.062384383971221e-07,
+      "ACPR_R_dBc": 8.300376563852296e-06
+    }
+  },
+  {
+    "seed": 1,
+    "stage": "PA",
+    "epoch_zero_based": 97,
+    "max_metric_difference_dB": 9.79705063741676e-07,
+    "differences": {
+      "NMSE_dB": 9.79705063741676e-07,
+      "ACPR_L_dBc": 4.409763221246976e-09,
+      "ACPR_R_dBc": 1.7644055105847656e-09
+    }
+  },
+  {
+    "seed": 1,
+    "stage": "dgru",
+    "epoch_zero_based": 53,
+    "max_metric_difference_dB": 1.682665445201792e-05,
+    "differences": {
+      "NMSE_dB": 3.162438545700752e-06,
+      "ACPR_L_dBc": 1.682665445201792e-05,
+      "ACPR_R_dBc": 1.5980405478899229e-06
+    }
+  },
+  {
+    "seed": 1,
+    "stage": "gru",
+    "epoch_zero_based": 97,
+    "max_metric_difference_dB": 4.263367458179346e-06,
+    "differences": {
+      "NMSE_dB": 2.244892066016746e-06,
+      "ACPR_L_dBc": 1.953839216639608e-06,
+      "ACPR_R_dBc": 4.263367458179346e-06
+    }
+  },
+  {
+    "seed": 2,
+    "stage": "PA",
+    "epoch_zero_based": 99,
+    "max_metric_difference_dB": 6.366974432125971e-07,
+    "differences": {
+      "NMSE_dB": 6.366974432125971e-07,
+      "ACPR_L_dBc": 4.9658339662528306e-09,
+      "ACPR_R_dBc": 2.1736568101005105e-09
+    }
+  },
+  {
+    "seed": 2,
+    "stage": "dgru",
+    "epoch_zero_based": 97,
+    "max_metric_difference_dB": 1.3027160044032371e-05,
+    "differences": {
+      "NMSE_dB": 2.5327297876742705e-06,
+      "ACPR_L_dBc": 2.9290905203538387e-06,
+      "ACPR_R_dBc": 1.3027160044032371e-05
+    }
+  },
+  {
+    "seed": 2,
+    "stage": "gru",
+    "epoch_zero_based": 99,
+    "max_metric_difference_dB": 8.169531362511862e-06,
+    "differences": {
+      "NMSE_dB": 9.099737638962324e-07,
+      "ACPR_L_dBc": 8.169531362511862e-06,
+      "ACPR_R_dBc": 2.8958929050304505e-06
+    }
+  },
+  {
+    "seed": 3,
+    "stage": "PA",
+    "epoch_zero_based": 94,
+    "max_metric_difference_dB": 2.485207804880929e-06,
+    "differences": {
+      "NMSE_dB": 2.485207804880929e-06,
+      "ACPR_L_dBc": 5.091820298730454e-10,
+      "ACPR_R_dBc": 4.218502880348751e-09
+    }
+  },
+  {
+    "seed": 3,
+    "stage": "dgru",
+    "epoch_zero_based": 98,
+    "max_metric_difference_dB": 4.086276831571922e-06,
+    "differences": {
+      "NMSE_dB": 1.3277157577817889e-06,
+      "ACPR_L_dBc": 4.086276831571922e-06,
+      "ACPR_R_dBc": 2.4133015585903195e-06
+    }
+  },
+  {
+    "seed": 3,
+    "stage": "gru",
+    "epoch_zero_based": 99,
+    "max_metric_difference_dB": 2.9922450295316594e-06,
+    "differences": {
+      "NMSE_dB": 2.9922450295316594e-06,
+      "ACPR_L_dBc": 1.8568123465456665e-06,
+      "ACPR_R_dBc": 2.8275118992837633e-06
+    }
+  },
+  {
+    "seed": 4,
+    "stage": "PA",
+    "epoch_zero_based": 91,
+    "max_metric_difference_dB": 1.5819328211819084e-06,
+    "differences": {
+      "NMSE_dB": 1.5819328211819084e-06,
+      "ACPR_L_dBc": 2.0774706399606657e-09,
+      "ACPR_R_dBc": 1.2018688266834943e-09
+    }
+  },
+  {
+    "seed": 4,
+    "stage": "dgru",
+    "epoch_zero_based": 99,
+    "max_metric_difference_dB": 1.3009371507166634e-05,
+    "differences": {
+      "NMSE_dB": 5.303001856304945e-06,
+      "ACPR_L_dBc": 6.9067700323444114e-06,
+      "ACPR_R_dBc": 1.3009371507166634e-05
+    }
+  },
+  {
+    "seed": 4,
+    "stage": "gru",
+    "epoch_zero_based": 99,
+    "max_metric_difference_dB": 1.0837584575540404e-05,
+    "differences": {
+      "NMSE_dB": 1.6672611948820304e-06,
+      "ACPR_L_dBc": 1.0837584575540404e-05,
+      "ACPR_R_dBc": 5.015912080352791e-06
+    }
+  }
+]

@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.gguf
+*.zip
+# 本地课程提交专用，保留完整 ZIP 内的副本
+/local_archive/
+/presentation/
+/evidence/
+/docs/*.docx
+/docs/*.pdf
+/docs/提交检查.md
+/reproduction/runs/
+/reproduction/study/experiment/execution/
+/reproduction/study/smoke_evidence/
+

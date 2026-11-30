@@ -1,0 +1,24 @@
+{
+  "total_paired_samples": 38400,
+  "data_files": 6,
+  "data_hashes_match": true,
+  "gain": 2.5208089983008746,
+  "gain_recomputed": 2.520808998300874,
+  "fs_hz": 800000000.0,
+  "bandwidth_hz": 200000000.0,
+  "training_quantile_thresholds": [
+    0.28785510913627554,
+    0.5260386505154502,
+    0.7462934498429729
+  ],
+  "stratum_counts": [
+    3559,
+    3116,
+    869,
+    136
+  ],
+  "seed0_sample40": {
+    "measured_complex_error": 0.34793491367255414,
+    "predicted_complex_error": 0.012012483116831665
+  }
+}
