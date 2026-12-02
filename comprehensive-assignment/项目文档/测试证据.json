@@ -1,0 +1,354 @@
+{
+  "日期": "2026-12-02",
+  "平台": "Windows-11-10.0.26100-SP0",
+  "Node": "24.22.3",
+  "底层": {
+    "用例数": 52,
+    "通过": 52,
+    "失败": 0,
+    "原始输出": "✔ 真实透明PNG转JPG且保留原图 (63.2336ms)\n✔ 真实WebP转换与尺寸上限 (8.3818ms)\n✔ 两张图片合为两页PDF (33.2863ms)\n✔ PDF合并页数正确 (18.8951ms)\n✔ PDF提取保留填写顺序并去重 (7.1896ms)\n✔ PDF页码越界拒绝 (3.0144ms)\nWarning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.\n✔ PDF文字层提取 (383.6052ms)\n✔ 扫描页无文字明确拒绝 (23.1871ms)\n✔ 损坏图片明确失败 (11.7666ms)\n✔ 文件被外部修改后拒绝 (16.0927ms)\n✔ 空文件拒绝 (1.1484ms)\n✔ 取消后不发布文件 (2.5621ms)\n✔ 并发保存同名不覆盖并清理临时目录 (7.9203ms)\n✔ CSV真实文件到JSON往返 (26.8509ms)\n✔ 页码范围按指定顺序去重 (3.018ms)\n✔ 拒绝零页 (0.4753ms)\n✔ 拒绝负页 (0.1676ms)\n✔ 拒绝倒序 (0.159ms)\n✔ 拒绝越界 (0.1767ms)\n✔ 拒绝空范围 (0.1734ms)\n✔ 拒绝空段 (0.1414ms)\n✔ 拒绝小数 (0.1584ms)\n✔ 拒绝指数 (0.1824ms)\n✔ 拒绝非数字 (0.2826ms)\n✔ 拒绝超页数 (0.2018ms)\n✔ 拒绝长范围 (0.1349ms)\n✔ 质量范围不可越界 (0.3217ms)\n✔ 非法工具被拒绝 (0.2075ms)\n✔ 非法格式被拒绝 (0.1484ms)\n✔ 长边值不可小于64 (0.1206ms)\n✔ 输出基名移除路径和特殊字符 (0.4899ms)\n✔ 输出基名限制长度 (0.2637ms)\n✔ Windows设备名转义 (0.2535ms)\n✔ CSV带引号逗号、换行、前导零完整保留 (5.0423ms)\n✔ 拒绝CSV重复表头 (0.4594ms)\n✔ 拒绝CSV列数错误 (0.8433ms)\n✔ 拒绝CSV保留表头 (0.2812ms)\n✔ 拒绝CSV只有表头 (0.2704ms)\n✔ 无效UTF8不会被替代字符吞掉 (0.1906ms)\n✔ JSON转CSV包含BOM并覆盖字段并集 (0.7085ms)\n✔ JSON转CSV公式防护 (0.2292ms)\n✔ JSON嵌套结构拒绝 (0.2115ms)\n✔ JSON空数组拒绝 (0.1994ms)\n✔ JSON超过安全整数拒绝 (0.2182ms)\n✔ JSON原型字段拒绝 (0.1672ms)\n✔ JSON缺失字段不从Object原型取值 (0.213ms)\n✔ 常用限制是有限正整数 (0.1892ms)\n✔ JSON普通小数保留 (0.1484ms)\n✔ JSON大编号字符串保留 (0.1828ms)\n✔ JSON非有限指数拒绝 (0.1765ms)\n✔ JSON带UTF8 BOM接受 (0.1879ms)\n✔ 文本大小限制生效 (0.677ms)\nℹ tests 52\nℹ suites 0\nℹ pass 52\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1050.5638\n",
+    "用例名称": [
+      "真实透明PNG转JPG且保留原图",
+      "真实WebP转换与尺寸上限",
+      "两张图片合为两页PDF",
+      "PDF合并页数正确",
+      "PDF提取保留填写顺序并去重",
+      "PDF页码越界拒绝",
+      "PDF文字层提取",
+      "扫描页无文字明确拒绝",
+      "损坏图片明确失败",
+      "文件被外部修改后拒绝",
+      "空文件拒绝",
+      "取消后不发布文件",
+      "并发保存同名不覆盖并清理临时目录",
+      "CSV真实文件到JSON往返",
+      "页码范围按指定顺序去重",
+      "拒绝零页",
+      "拒绝负页",
+      "拒绝倒序",
+      "拒绝越界",
+      "拒绝空范围",
+      "拒绝空段",
+      "拒绝小数",
+      "拒绝指数",
+      "拒绝非数字",
+      "拒绝超页数",
+      "拒绝长范围",
+      "质量范围不可越界",
+      "非法工具被拒绝",
+      "非法格式被拒绝",
+      "长边值不可小于64",
+      "输出基名移除路径和特殊字符",
+      "输出基名限制长度",
+      "Windows设备名转义",
+      "CSV带引号逗号、换行、前导零完整保留",
+      "拒绝CSV重复表头",
+      "拒绝CSV列数错误",
+      "拒绝CSV保留表头",
+      "拒绝CSV只有表头",
+      "无效UTF8不会被替代字符吞掉",
+      "JSON转CSV包含BOM并覆盖字段并集",
+      "JSON转CSV公式防护",
+      "JSON嵌套结构拒绝",
+      "JSON空数组拒绝",
+      "JSON超过安全整数拒绝",
+      "JSON原型字段拒绝",
+      "JSON缺失字段不从Object原型取值",
+      "常用限制是有限正整数",
+      "JSON普通小数保留",
+      "JSON大编号字符串保留",
+      "JSON非有限指数拒绝",
+      "JSON带UTF8 BOM接受",
+      "文本大小限制生效"
+    ]
+  },
+  "首次底层": {
+    "用例数": 47,
+    "通过": 46,
+    "失败": 1,
+    "原始输出": "✔ 真实透明PNG转JPG且保留原图 (35.0155ms)\n✔ 真实WebP转换与尺寸上限 (7.1706ms)\n✔ 两张图片合为两页PDF (19.8784ms)\n✔ PDF合并页数正确 (6.7782ms)\n✔ PDF提取保留填写顺序并去重 (3.9964ms)\n✔ PDF页码越界拒绝 (1.7978ms)\nWarning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.\n✔ PDF文字层提取 (2632.189ms)\n✔ 扫描页无文字明确拒绝 (19.3879ms)\n✔ 损坏图片明确失败 (9.5283ms)\n✔ 文件被外部修改后拒绝 (7.7259ms)\n✔ 空文件拒绝 (0.8367ms)\n✔ 取消后不发布文件 (1.7099ms)\n✔ 并发保存同名不覆盖并清理临时目录 (30.6082ms)\n✔ CSV真实文件到JSON往返 (17.0193ms)\n✔ 页码范围按指定顺序去重 (1.7205ms)\n✔ 拒绝零页 (0.5284ms)\n✔ 拒绝负页 (0.09ms)\n✔ 拒绝倒序 (0.0744ms)\n✔ 拒绝越界 (0.0686ms)\n✔ 拒绝空范围 (0.0546ms)\n✔ 拒绝空段 (0.0682ms)\n✔ 拒绝小数 (0.0562ms)\n✔ 拒绝指数 (0.0715ms)\n✔ 拒绝非数字 (0.1177ms)\n✔ 拒绝超页数 (0.0978ms)\n✔ 拒绝长范围 (0.068ms)\n✔ 质量范围不可越界 (0.1664ms)\n✔ 非法工具被拒绝 (0.0691ms)\n✔ 非法格式被拒绝 (0.0649ms)\n✔ 长边值不可小于64 (0.0958ms)\n✔ 输出基名移除路径和特殊字符 (0.2367ms)\n✔ 输出基名限制长度 (0.117ms)\n✔ Windows设备名转义 (0.1074ms)\n✔ CSV带引号逗号、换行、前导零完整保留 (2.6139ms)\n✔ 拒绝CSV重复表头 (0.2994ms)\n✔ 拒绝CSV列数错误 (0.3723ms)\n✔ 拒绝CSV保留表头 (0.1649ms)\n✔ 拒绝CSV只有表头 (0.1376ms)\n✔ 无效UTF8不会被替代字符吞掉 (0.0944ms)\n✔ JSON转CSV包含BOM并覆盖字段并集 (0.421ms)\n✔ JSON转CSV公式防护 (0.1312ms)\n✔ JSON嵌套结构拒绝 (0.1075ms)\n✔ JSON空数组拒绝 (0.0927ms)\n✖ JSON超过安全整数拒绝 (0.5543ms)\n✔ JSON原型字段拒绝 (0.1253ms)\n✔ JSON缺失字段不从Object原型取值 (0.124ms)\n✔ 常用限制是有限正整数 (0.0796ms)\nℹ tests 47\nℹ suites 0\nℹ pass 46\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 3077.142\n\n✖ failing tests:\n\ntest at 综合作业_简转文件工作台\\源代码\\tests\\unit.test.cjs:38:1\n✖ JSON超过安全整数拒绝 (0.5543ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception.\n      at TestContext.<anonymous> (E:\\学科\\5.大三上\\AI-从零开始deepseek\\综合作业_简转文件工作台\\源代码\\tests\\unit.test.cjs:38:32)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)\n      at Test.postRun (node:internal/test_runner/test:1542:19)\n      at Test.run (node:internal/test_runner/test:1467:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: undefined,\n    operator: 'throws',\n    diff: 'simple'\n  }\n"
+  },
+  "源码界面": {
+    "build": "development",
+    "pass": 15,
+    "failed": 0,
+    "records": [
+      {
+        "name": "图片转JPG",
+        "result": "通过",
+        "files": 2
+      },
+      {
+        "name": "图片按队列合成PDF",
+        "result": "通过",
+        "files": 2
+      },
+      {
+        "name": "合并PDF",
+        "result": "通过",
+        "files": 1
+      },
+      {
+        "name": "提取PDF第3和1页",
+        "result": "通过",
+        "files": 1
+      },
+      {
+        "name": "PDF文字提取",
+        "result": "通过",
+        "files": 1
+      },
+      {
+        "name": "CSV转JSON",
+        "result": "通过",
+        "files": 1
+      },
+      {
+        "name": "JSON转CSV及公式防护",
+        "result": "通过",
+        "files": 1
+      },
+      {
+        "name": "JSON格式整理",
+        "result": "通过",
+        "files": 1
+      },
+      {
+        "name": "PDF越界错误显示",
+        "result": "通过",
+        "files": 1
+      },
+      {
+        "name": "损坏图片错误显示",
+        "result": "通过",
+        "files": 1
+      },
+      {
+        "name": "重复添加不产生重复队列项",
+        "result": "通过"
+      },
+      {
+        "name": "混合类型预检和移除不适用文件",
+        "result": "通过"
+      },
+      {
+        "name": "合并顺序调整",
+        "result": "通过"
+      },
+      {
+        "name": "关于窗口与许可说明",
+        "result": "通过"
+      },
+      {
+        "name": "渲染页面没有未处理JavaScript异常",
+        "result": "通过"
+      }
+    ],
+    "outputFileCount": 9
+  },
+  "最终打包目录界面": {
+    "build": "packaged",
+    "pass": 15,
+    "failed": 0,
+    "records": [
+      {
+        "name": "图片转JPG",
+        "result": "通过",
+        "files": 2
+      },
+      {
+        "name": "图片按队列合成PDF",
+        "result": "通过",
+        "files": 2
+      },
+      {
+        "name": "合并PDF",
+        "result": "通过",
+        "files": 1
+      },
+      {
+        "name": "提取PDF第3和1页",
+        "result": "通过",
+        "files": 1
+      },
+      {
+        "name": "PDF文字提取",
+        "result": "通过",
+        "files": 1
+      },
+      {
+        "name": "CSV转JSON",
+        "result": "通过",
+        "files": 1
+      },
+      {
+        "name": "JSON转CSV及公式防护",
+        "result": "通过",
+        "files": 1
+      },
+      {
+        "name": "JSON格式整理",
+        "result": "通过",
+        "files": 1
+      },
+      {
+        "name": "PDF越界错误显示",
+        "result": "通过",
+        "files": 1
+      },
+      {
+        "name": "损坏图片错误显示",
+        "result": "通过",
+        "files": 1
+      },
+      {
+        "name": "重复添加不产生重复队列项",
+        "result": "通过"
+      },
+      {
+        "name": "混合类型预检和移除不适用文件",
+        "result": "通过"
+      },
+      {
+        "name": "合并顺序调整",
+        "result": "通过"
+      },
+      {
+        "name": "关于窗口与许可说明",
+        "result": "通过"
+      },
+      {
+        "name": "渲染页面没有未处理JavaScript异常",
+        "result": "通过"
+      }
+    ],
+    "outputFileCount": 9
+  },
+  "生产依赖审计": {
+    "advisories": {},
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "dependencies": 11,
+      "devDependencies": 0,
+      "optionalDependencies": 42,
+      "totalDependencies": 53
+    }
+  },
+  "便携程序": {
+    "文件": "软件/简转.exe",
+    "字节": 130453779,
+    "SHA256": "39f0b73d9ba924d048a4e9766a2552193e63f0d0fb6d5c3c34c653436546acba",
+    "验证": "启动最终便携EXE，以原生文件对话框选取样例，真实转换并录屏。"
+  },
+  "实机操作清单": {
+    "app": "简转 1.0.0",
+    "records": [
+      {
+        "input": "课程封面.png",
+        "task": "图片转格式",
+        "output": "课程封面_简转.jpg",
+        "status": "成功",
+        "bytes": 13565,
+        "milliseconds": 1136,
+        "note": "JPEG 不支持透明度，透明区域已铺为白色。"
+      },
+      {
+        "input": "透明图.png",
+        "task": "图片转格式",
+        "output": "透明图_简转.jpg",
+        "status": "成功",
+        "bytes": 593,
+        "milliseconds": 191,
+        "note": "JPEG 不支持透明度，透明区域已铺为白色。"
+      },
+      {
+        "input": "课程封面.png + 透明图.png",
+        "task": "图片合成 PDF",
+        "output": "课程封面_简转.pdf",
+        "status": "成功",
+        "bytes": 13900,
+        "milliseconds": 410,
+        "note": "按队列顺序生成 2 页 A4 PDF。"
+      },
+      {
+        "input": "课程数据.csv",
+        "task": "CSV 转 JSON",
+        "output": "课程数据_简转.json",
+        "status": "成功",
+        "bytes": 192,
+        "milliseconds": 190,
+        "note": "已转换 2 条记录，CSV 原始单元格按字符串保留。"
+      },
+      {
+        "input": "损坏图片.png",
+        "task": "图片转格式",
+        "status": "失败",
+        "milliseconds": 238,
+        "note": "图片损坏、格式不符或超过 3200 万像素。"
+      },
+      {
+        "input": "课程封面.png",
+        "task": "图片转格式",
+        "output": "课程封面_简转_1.jpg",
+        "status": "成功",
+        "bytes": 13565,
+        "milliseconds": 218,
+        "note": "JPEG 不支持透明度，透明区域已铺为白色。"
+      }
+    ]
+  },
+  "交付说明": "界面用例重复跑源码与打包模式，不重复计为新功能。测试零失败不等于全部输入已获保证。",
+  "实机输出哈希": [
+    {
+      "文件": "简转处理清单.json",
+      "字节": 1608,
+      "SHA256": "5c5f0b1825f22d467a505e16f2f8886e36eef8b64b558c4f10efa63f1c25e64e"
+    },
+    {
+      "文件": "课程封面_简转.jpg",
+      "字节": 13565,
+      "SHA256": "c9d1848ef0082b697dbf19b81592eccc12d54c1f63f85f49d22d583a0c1c4450"
+    },
+    {
+      "文件": "课程封面_简转.pdf",
+      "字节": 13900,
+      "SHA256": "a286b3b46ae8df255929f89fb38639cd94c8dab2ccfff0579f2b9b76bcfbd939"
+    },
+    {
+      "文件": "课程封面_简转_1.jpg",
+      "字节": 13565,
+      "SHA256": "c9d1848ef0082b697dbf19b81592eccc12d54c1f63f85f49d22d583a0c1c4450"
+    },
+    {
+      "文件": "课程封面_简转_1.pdf",
+      "字节": 13363,
+      "SHA256": "6be1b2798fc0f04b9b256faace2ee95d4780aef7874ac3b9b4fde64229e1076d"
+    },
+    {
+      "文件": "课程封面_简转_2.jpg",
+      "字节": 13565,
+      "SHA256": "c9d1848ef0082b697dbf19b81592eccc12d54c1f63f85f49d22d583a0c1c4450"
+    },
+    {
+      "文件": "课程数据_简转.json",
+      "字节": 192,
+      "SHA256": "61c3f88638c8bc756d679740b8e26d0c8a35cafd7f1d30662219828a0bbd3dbb"
+    },
+    {
+      "文件": "课程数据_简转_1.json",
+      "字节": 192,
+      "SHA256": "61c3f88638c8bc756d679740b8e26d0c8a35cafd7f1d30662219828a0bbd3dbb"
+    },
+    {
+      "文件": "透明图_简转.jpg",
+      "字节": 593,
+      "SHA256": "b22ebaf5141648c66e0aeaeb780699deebab38e276a45ad0f670f1a0faaef901"
+    }
+  ]
+}

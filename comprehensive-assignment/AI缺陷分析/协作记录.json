@@ -1,0 +1,127 @@
+{
+  "项目": "简转文件工作台",
+  "时间": "2026-12-02",
+  "AI辅助声明": "两轮DeepSeek调用真实发生；其余集成、测试与文字整理使用AI编程助手辅助。自动验证不冒充独立人工审计。",
+  "调用": [
+    {
+      "stage": "01",
+      "utc": "2026-12-01T17:10:52.925957+00:00",
+      "prompt": "请为一个独立实现的 Electron 离线格式工具设计关键函数。功能包括 PNG/JPG/WebP 转换、图片合成 PDF、PDF 合并与页码提取、CSV/JSON 转换。请提供 CommonJS 代码框架和函数 parsePages(text,total)、jsonToCsv(buffer) 的实现。限制：最多300页，格式1-3,5，按用户顺序保留、去重、越界必须报错。CSV支持字符串数字布尔空值，字段并集，UTF8 BOM，禁止嵌套结构。强调输入校验和Electron安全，控制在900字以内。\n",
+      "answer": "# Electron 离线格式工具关键函数设计\n\n## 架构与安全要点\n\n- 主进程负责文件 I/O 与格式处理，渲染进程通过 `contextBridge` 暴露白名单 IPC。\n- `webPreferences`: `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`。\n- 所有输入先校验：路径存在、扩展名白名单、大小上限、页数 ≤ 300。\n- 禁止 `shell.openExternal` 任意 URL；输出目录限定在用户选择目录内。\n\n## CommonJS 代码框架\n\n```js\n// main.js\nconst { app, BrowserWindow, ipcMain, dialog } = require('electron');\nconst path = require('path');\nconst fs = require('fs/promises');\nconst sharp = require('sharp');\nconst { PDFDocument } = require('pdf-lib');\n\nconst MAX_PAGES = 300;\nconst IMG_EXT = new Set(['.png', '.jpg', '.jpeg', '.webp']);\n\nfunction assertImagePath(p) {\n  if (typeof p !== 'string' || !p) throw new Error('无效路径');\n  const ext = path.extname(p).toLowerCase();\n  if (!IMG_EXT.has(ext)) throw new Error('不支持的图片格式');\n}\n\nasync function convertImage(input, output, format) {\n  assertImagePath(input);\n  if (!['png', 'jpg', 'webp'].includes(format)) throw new Error('目标格式非法');\n  await sharp(input).toFormat(format).toFile(output);\n}\n\nasync function imagesToPdf(inputs, output) {\n  if (!Array.isArray(inputs) || inputs.length === 0) throw new Error('无输入');\n  if (inputs.length > MAX_PAGES) throw new Error(`超过${MAX_PAGES}页限制`);\n  const pdf = await PDFDocument.create();\n  for (const p of inputs) {\n    assertImagePath(p);\n    const buf = await fs.readFile(p);\n    const img = p.toLowerCase().endsWith('.png')\n      ? await pdf.embedPng(buf) : await pdf.embedJpg(buf);\n    const page = pdf.addPage([img.width, img.height]);\n    page.drawImage(img, { x: 0, y: 0, width: img.width, height: img.height });\n  }\n  await fs.writeFile(output, await pdf.save());\n}\n\nasync function mergePdfs(inputs, output) {\n  if (!Array.isArray(inputs) || inputs.length === 0) throw new Error('无输入');\n  const out = await PDFDocument.create();\n  let total = 0;\n  for (const p of inputs) {\n    const src = await PDFDocument.load(await fs.readFile(p));\n    total += src.getPageCount();\n    if (total > MAX_PAGES) throw new Error(`超过${MAX_PAGES}页限制`);\n    const pages = await out.copyPages(src, src.getPageIndices());\n    pages.forEach(pg => out.addPage(pg));\n  }\n  await fs.writeFile(output, await out.save());\n}\n\nasync function extractPages(input, output, text) {\n  const src = await PDFDocument.load(await fs.readFile(input));\n  const idx = parsePages(text, src.getPageCount());\n  const out = await PDFDocument.create();\n  const pages = await out.copyPages(src, idx);\n  pages.forEach(p => out.addPage(p));\n  await fs.writeFile(output, await out.save());\n}\n\nipcMain.handle('img:convert', (_, i, o, f) => convertImage(i, o, f));\nipcMain.handle('img:toPdf', (_, i, o) => imagesToPdf(i, o));\nipcMain.handle('pdf:merge', (_, i, o) => mergePdfs(i, o));\nipcMain.handle('pdf:extract', (_, i, o, t) => extractPages(i, o, t));\nipcMain.handle('data:json2csv', (_, buf) => jsonToCsv(buf));\n```\n\n## parsePages(text, total)\n\n规则：支持 `1-3,5` 形式；按用户顺序保留；去重；越界报错；总数 ≤ 300。\n\n```js\nfunction parsePages(text, total) {\n  if (typeof text !== 'string' || !text.trim()) throw new Error('页码为空');\n  if (!Number.isInteger(total) || total < 1) throw new Error('总页数非法');\n  const seen = new Set();\n  const result = [];\n  for (const seg of text.split(',')) {\n    const s = seg.trim();\n    if (!s) throw new Error('存在空段');\n    const m = s.match(/^(\\d+)(?:-(\\d+))?$/);\n    if (!m) throw new Error(`非法页码段: ${s}`);\n    const a = Number(m[1]);\n    const b = m[2] ? Number(m[2]) : a;\n    if (a < 1 || b < 1 || a > total || b > total)\n      throw new Error(`页码越界: ${s} (总页数 ${total})`);\n    if (a > b) throw new Error(`区间倒置: ${s}`);\n    for (let i = a; i <= b; i++) {\n      if (!seen.has(i)) { seen.add(i); result.push(i - 1); }\n    }\n  }\n  if (result.length === 0) throw new Error('无有效页码');\n  if (result.length > 300) throw new Error('超过300页限制');\n  return result;\n}\n```\n\n## jsonToCsv(buffer)\n\n要求：字段并集；支持字符串/数字/布尔/空值；UTF-8 BOM；禁止嵌套。\n\n```js\nfunction jsonToCsv(buffer) {\n  let data;\n  try { data = JSON.parse(buffer.toString('utf8')); }\n  catch { throw new Error('JSON 解析失败'); }\n  if (!Array.isArray(data) || data.length === 0)\n    throw new Error('JSON 必须为非空数组');\n\n  const isPrim = v => v === null || ['string','number','boolean'].includes(typeof v);\n  const keys = [];\n  const keySet = new Set();\n  for (const row of data) {\n    if (row === null || typeof row !== 'object' || Array.isArray(row))\n      throw new Error('每项必须为对象');\n    for (const [k, v] of Object.entries(row)) {\n      if (!isPrim(v)) throw new Error(`字段 ${k} 含嵌套结构`);\n      if (!keySet.has(k)) { keySet.add(k); keys.push(k); }\n    }\n  }\n\n  const esc = v => {\n    if (v === null || v === undefined) return '';\n    const s = String(v);\n    return /[\",\\n\\r]/.test(s) ? `\"${s.replace(/\"/g, '\"\"')}\"` : s;\n  };\n\n  const lines = [keys.map(esc).join(',')];\n  for (const row of data) {\n    lines.push(keys.map(k => esc(row[k])).join(','));\n  }\n  return '\\uFEFF' + lines.join('\\r\\n');\n}\n\nmodule.exports = { parsePages, jsonToCsv, convertImage, imagesToPdf, mergePdfs, extractPages };\n```\n\n## 校验与安全小结\n\n- 所有 IPC 入参在主进程二次校验，不信任渲染进程。\n- 图片/PDF 页数统一受 `MAX_PAGES=300` 约束。\n- `parsePages` 严格按用户顺序、去重、越界即抛错。\n- `jsonToCsv` 拒绝嵌套、字段并集、BOM 输出，兼容 Excel。\n- 文件路径限制在用户选择目录，避免任意读写。",
+      "model": "deepseek-v4.1-flash-1017",
+      "response_id": "chatcmpl-2c98e4a9-f0f6-98c5-a38e-67a2779ad0ad",
+      "usage": {
+        "prompt_tokens": 132,
+        "total_tokens": 1810,
+        "completion_tokens": 1678,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "image_tokens": 0,
+          "text_tokens": 132
+        },
+        "completion_tokens_details": {
+          "text_tokens": 1678
+        }
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "stage": "02",
+      "utc": "2026-12-01T17:12:50.603442+00:00",
+      "prompt": "请复核你上一轮为 Electron 格式工具生成的方案。实际审查发现：convertImage直接写目标可能覆盖源文件；imagesToPdf将非PNG都当JPEG导致WebP失败；IPC示例接受任意绝对路径且未检查sender；jsonToCsv可把=SUM(...)等文本写成Excel公式，JSON.parse会静默舍入9007199254740993；parsePages允许total=301。实际首轮47个测试有1个失败，即安全整数未拒绝。请给出简洁CommonJS修订函数 safeJson(buffer)、parsePages(text,total)，以及不覆盖保存和IPC的整改建议。safeJson要用fatal UTF8，拒绝超16MB和非有限数/非安全整数，提醒大编号应写JSON字符串。parsePages限制1-300，输入长度400，保持顺序去重，严格正整数。请控制在900中文字左右。\n",
+      "answer": "## 一、safeJson(buffer)（CommonJS）\n\n```js\nconst MAX_JSON_BYTES = 16 * 1024 * 1024;\n\nfunction safeJson(buffer) {\n  if (!Buffer.isBuffer(buffer)) throw new TypeError('safeJson: 需要 Buffer');\n  if (buffer.length > MAX_JSON_BYTES) {\n    throw new RangeError('JSON 超过 16MB 上限');\n  }\n  // fatal: 非法 UTF-8 直接抛错，避免静默替换字符\n  const text = new TextDecoder('utf-8', { fatal: true }).decode(buffer);\n\n  const value = JSON.parse(text, function (key, val) {\n    if (typeof val === 'number') {\n      if (!Number.isFinite(val)) {\n        throw new TypeError(`非有限数: ${key}`);\n      }\n      if (!Number.isSafeInteger(val)) {\n        throw new RangeError(\n          `非安全整数: ${key}=${val}；大编号请写成 JSON 字符串`\n        );\n      }\n    }\n    return val;\n  });\n  return value;\n}\n```\n\n要点：`fatal:true` 拒绝坏 UTF-8；16MB 上限防内存放大；reviver 同时拦截 `Infinity/NaN` 与 `9007199254740993` 这类被 `JSON.parse` 静默舍入的值。对 ID、订单号等大编号，约定在 JSON 中写 `\"9007199254740993\"` 字符串，由调用方按需转 BigInt。\n\n## 二、parsePages(text, total)\n\n```js\nfunction parsePages(text, total) {\n  if (typeof text !== 'string') throw new TypeError('pages 需为字符串');\n  if (text.length > 400) throw new RangeError('pages 输入过长');\n  if (!Number.isInteger(total) || total < 1 || total > 300) {\n    throw new RangeError('total 必须在 1-300');\n  }\n  const out = [];\n  const seen = new Set();\n  for (const raw of text.split(',')) {\n    const s = raw.trim();\n    if (!s) continue;\n    if (!/^[1-9]\\d*$/.test(s)) throw new TypeError(`非法页码: ${s}`);\n    const n = Number(s);\n    if (n > total) throw new RangeError(`页码越界: ${n} > ${total}`);\n    if (!seen.has(n)) { seen.add(n); out.push(n); }\n  }\n  return out; // 保持输入顺序并去重\n}\n```\n\n严格正整数（拒绝 `0`、`+1`、`01`、`1.0`），`total` 上限 300，输入长度 400，顺序去重。\n\n## 三、不覆盖保存\n\n`convertImage` 不要直接写目标路径。先写同目录临时文件（如 `target + '.tmp-' + pid`），`fsync` 后 `fs.rename` 原子替换；若 `path.resolve(src) === path.resolve(dst)` 或 `fs.realpath` 相同（含符号链接），直接拒绝或自动改名 `name.converted.ext`。`imagesToPdf` 按扩展名/魔数分派：PNG 走 PNG 分支，JPEG 走 JPEG，WebP 用支持 WebP 的解码器（如 sharp）转 PNG 再嵌入，未知格式显式报错，不要一律当 JPEG。\n\n## 四、IPC 整改\n\n1. **校验 sender**：在 `ipcMain.handle` 内检查 `event.senderFrame` 的 URL/来源是否属于本应用（`app://` 或受信 origin），拒绝 `event.senderFrame == null` 或跨源 frame。\n2. **禁止任意绝对路径**：只接受相对于受控根目录（如 `app.getPath('userData')/workspace`）的路径；`path.resolve` 后校验 `resolved.startsWith(root + path.sep)`，并用 `fs.realpath` 防符号链接逃逸。\n3. **参数白名单**：对每个通道做 schema 校验（类型、长度、枚举），拒绝 `..`、绝对路径、UNC、`file://`。\n4. **最小权限**：渲染进程 `contextIsolation:true`、`nodeIntegration:false`，仅暴露必要方法；写操作走临时文件+原子重命名，避免覆盖源文件。\n\n以上修订可让首轮失败的安全整数用例通过，并消除覆盖、格式误判、路径逃逸与公式注入风险。",
+      "model": "deepseek-v4.1-flash-1017",
+      "response_id": "chatcmpl-ce8c52fb-0a3c-927e-8349-aaad0e18d727",
+      "usage": {
+        "prompt_tokens": 194,
+        "total_tokens": 1184,
+        "completion_tokens": 990,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "image_tokens": 0,
+          "text_tokens": 194
+        },
+        "completion_tokens_details": {
+          "text_tokens": 990
+        }
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "原回答函数复核": [
+    {
+      "id": "AI01",
+      "description": "首轮总页数301，只提取1页",
+      "result": [
+        0
+      ]
+    },
+    {
+      "id": "AI02",
+      "description": "首轮CSV公式字符串",
+      "result": "﻿x\r\n=1+1"
+    },
+    {
+      "id": "AI03",
+      "description": "首轮超安全整数",
+      "result": "﻿id\r\n9007199254740992"
+    },
+    {
+      "id": "AI04",
+      "description": "二轮普通小数1.25",
+      "error": "非安全整数: v=1.25；大编号请写成 JSON 字符串"
+    },
+    {
+      "id": "AI05",
+      "description": "二轮页码区间1-3",
+      "error": "非法页码: 1-3"
+    },
+    {
+      "id": "AI06",
+      "description": "二轮空页码段1,,2",
+      "result": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "AI07",
+      "description": "二轮第一页索引",
+      "result": [
+        1
+      ]
+    }
+  ],
+  "修改记录": [
+    {
+      "位置": "policy.cjs parsePages",
+      "修改": "统一1-300页、区间、空段和零基索引",
+      "依据": "首轮总数遗漏与二轮接口回归"
+    },
+    {
+      "位置": "engine.cjs safeJson",
+      "修改": "fatal UTF8、16MiB、BOM、只拒绝危险整数和非有限数",
+      "依据": "47项首次测试失败与二轮小数误拒绝"
+    },
+    {
+      "位置": "engine.cjs jsonToTable",
+      "修改": "单元格公式前缀、字段并集、危险键与缺失字段检查",
+      "依据": "首轮CSV公式反例"
+    },
+    {
+      "位置": "main.cjs / preload.cjs",
+      "修改": "主frame信任检查、真实路径在主进程登记、受控ID、禁网络导航",
+      "依据": "模型示例未落实权限校验"
+    },
+    {
+      "位置": "engine.cjs publish",
+      "修改": "同目录临时文件、硬链接排他发布及EXCL复制降级",
+      "依据": "直接写文件和rename替换不能保证不覆盖"
+    },
+    {
+      "位置": "engine.cjs imagePdf",
+      "修改": "统一解码成PNG再嵌入PDF",
+      "依据": "原候选把WebP错误交给JPEG分支"
+    }
+  ]
+}

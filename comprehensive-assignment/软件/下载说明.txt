@@ -1,0 +1,4 @@
+简转.exe约124.4 MiB，超过GitHub单文件100 MiB限制。完整提交ZIP内包含便携EXE，通过本仓库Releases提供：
+https://github.com/Lzt-arch/deepseek-lesson-projects-and-coursework/releases/tag/jianzhuan-v1.0.0
+
+本地完整交付包含软件/简转.exe，无需开发环境即可运行。

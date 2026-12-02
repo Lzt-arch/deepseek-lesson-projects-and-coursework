@@ -1,0 +1,57 @@
+{
+  "app": "简转 1.0.0",
+  "records": [
+    {
+      "input": "课程封面.png",
+      "task": "图片转格式",
+      "output": "课程封面_简转.jpg",
+      "status": "成功",
+      "bytes": 13565,
+      "milliseconds": 1136,
+      "note": "JPEG 不支持透明度，透明区域已铺为白色。"
+    },
+    {
+      "input": "透明图.png",
+      "task": "图片转格式",
+      "output": "透明图_简转.jpg",
+      "status": "成功",
+      "bytes": 593,
+      "milliseconds": 191,
+      "note": "JPEG 不支持透明度，透明区域已铺为白色。"
+    },
+    {
+      "input": "课程封面.png + 透明图.png",
+      "task": "图片合成 PDF",
+      "output": "课程封面_简转.pdf",
+      "status": "成功",
+      "bytes": 13900,
+      "milliseconds": 410,
+      "note": "按队列顺序生成 2 页 A4 PDF。"
+    },
+    {
+      "input": "课程数据.csv",
+      "task": "CSV 转 JSON",
+      "output": "课程数据_简转.json",
+      "status": "成功",
+      "bytes": 192,
+      "milliseconds": 190,
+      "note": "已转换 2 条记录，CSV 原始单元格按字符串保留。"
+    },
+    {
+      "input": "损坏图片.png",
+      "task": "图片转格式",
+      "status": "失败",
+      "milliseconds": 238,
+      "note": "图片损坏、格式不符或超过 3200 万像素。"
+    },
+    {
+      "input": "课程封面.png",
+      "task": "图片转格式",
+      "output": "课程封面_简转_1.jpg",
+      "status": "成功",
+      "bytes": 13565,
+      "milliseconds": 218,
+      "note": "JPEG 不支持透明度，透明区域已铺为白色。"
+    }
+  ]
+}
