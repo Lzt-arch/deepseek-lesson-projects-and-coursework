@@ -1,0 +1,291 @@
+{
+  "日期": "2026-12-02",
+  "项目": "简转文件工作台",
+  "版本": "1.0.1",
+  "文件": [
+    {
+      "路径": "ai-defects/AI缺陷分析.docx",
+      "字节": 132993,
+      "SHA256": "5bd01c39dff477e8351fdc351b291041412f8f641103ff337a75120cdc2a00a5"
+    },
+    {
+      "路径": "ai-defects/协作记录.json",
+      "字节": 14395,
+      "SHA256": "7cff16a8e519d3d4a2b41f948946a7778f891325bcc7cae53dd214322be76ffe"
+    },
+    {
+      "路径": "demo/README.md",
+      "字节": 331,
+      "SHA256": "31313cda1270e1fad6342a877101aac047f12d894b5f03181167d992ff805f83"
+    },
+    {
+      "路径": "demo/实际输出/Honors STA_简转.pdf",
+      "字节": 2083405,
+      "SHA256": "cd6771874500d54c6af790bf23b450e3d85cb87e45fca1cb1ec4464eb1e8c3ad"
+    },
+    {
+      "路径": "demo/实际输出/Honors STA_简转.png",
+      "字节": 211634,
+      "SHA256": "c22f6ec2013f64da201159ec5c2f9cb9b31668e810babd4b369d5232d42c8ac5"
+    },
+    {
+      "路径": "demo/实际输出/Honors STA_简转.webp",
+      "字节": 29338,
+      "SHA256": "bb99c9f6c5967f4fe0f0239b62a938124b9b9f1b174ddab538424957c118167f"
+    },
+    {
+      "路径": "demo/实际输出/Honors STA_简转_简转.pdf",
+      "字节": 2084121,
+      "SHA256": "df860139bc1bcf6b335cfabff8d3f862b69e9a5297b7f4cab48f80d6fcea78b4"
+    },
+    {
+      "路径": "demo/实际输出/Honors STA_简转_简转_简转.pdf",
+      "字节": 704224,
+      "SHA256": "e2ce2c500ab69050ff2909cab36f4e9b2e1362af10c45830fc78b5cec9c956d0"
+    },
+    {
+      "路径": "demo/实际输出/三页文档_简转.txt",
+      "字节": 103,
+      "SHA256": "9bf8c3d1c4e8ef5559d0b9db52fd24fbe02bc049980fef668e51c200f2a5d70b"
+    },
+    {
+      "路径": "demo/实际输出/复杂表格测试_简转.csv",
+      "字节": 7698,
+      "SHA256": "c887a3cc42a37cb3d9c7444bde6c12e1b82ed2256aeb77165edbce917e4646ca"
+    },
+    {
+      "路径": "demo/实际输出/复杂表格测试_简转.json",
+      "字节": 16368,
+      "SHA256": "ecc1fd4cf94b2a94e898379ee3038ce7aed30b11b1c39720696dc55c9f5a445e"
+    },
+    {
+      "路径": "demo/实际输出/课程数据_简转.json",
+      "字节": 192,
+      "SHA256": "61c3f88638c8bc756d679740b8e26d0c8a35cafd7f1d30662219828a0bbd3dbb"
+    },
+    {
+      "路径": "demo/测试文件/Honors STA.jpg",
+      "字节": 62415,
+      "SHA256": "93821563c982ee1bb6539b5d809c70347a04c07d50fbef07baa383a9d26a75f1"
+    },
+    {
+      "路径": "demo/测试文件/Profile Picture.jpg",
+      "字节": 87682,
+      "SHA256": "9841f5163266e68b5c296d4addb71f16a3e938c9ad6937a3f01c686642b4b265"
+    },
+    {
+      "路径": "demo/测试文件/三页文档.pdf",
+      "字节": 1312,
+      "SHA256": "13fa8512940ebf045f3064072af4922cd3400382e48e595f51a4d3c1a8146d45"
+    },
+    {
+      "路径": "demo/测试文件/卓越.jpg",
+      "字节": 92972,
+      "SHA256": "f7b26e7b4aa91536607fb3df093956601695ccc45ccf6964ef8a07e610f4ca6f"
+    },
+    {
+      "路径": "demo/测试文件/复杂表格测试.json",
+      "字节": 13500,
+      "SHA256": "05b02e39837de5ccef7d5d6cac6c969c9f329fe38d40014767e4b5848613e765"
+    },
+    {
+      "路径": "demo/测试文件/安全测试.json",
+      "字节": 89,
+      "SHA256": "f6f3bf92b8a5661f0d3bf8d6924a4cfd9fbf8279f0d3555013b440f091e82eef"
+    },
+    {
+      "路径": "demo/测试文件/损坏图片.png",
+      "字节": 12,
+      "SHA256": "9eb1b9a76ca0708048f96fccf129cf74bb7c6d9850d82e43056d0f11be69ad7d"
+    },
+    {
+      "路径": "demo/测试文件/电赛.jpg",
+      "字节": 66924,
+      "SHA256": "2bbebe8b73fbec673196b70b0dbd84f9b902141e7853f900612923c833923910"
+    },
+    {
+      "路径": "demo/测试文件/课程封面.png",
+      "字节": 21568,
+      "SHA256": "b6f61fa3f893a897273e9c8c0df054d5752f96582553a4c22c47975b8fe64cfc"
+    },
+    {
+      "路径": "demo/测试文件/课程数据.csv",
+      "字节": 97,
+      "SHA256": "62c8a4703469ac6bf15d2234f8416a5dccafeed6d90b5cbc546791ce1bd5a62e"
+    },
+    {
+      "路径": "docs/技术报告.docx",
+      "字节": 300316,
+      "SHA256": "dbb2b4a8629aa2e7dc9e65d74f17508202e51a1a6f1dd5f28e9b3b23fb4dd01d"
+    },
+    {
+      "路径": "docs/技术报告.pdf",
+      "字节": 652734,
+      "SHA256": "83c544cecb65fa98aa906c2497f8a3ac4e8d04fd9eb61e644b43304c854c339d"
+    },
+    {
+      "路径": "docs/架构设计.docx",
+      "字节": 202808,
+      "SHA256": "4d8893e59f0e071feed62c2b4aa5e09b3b26c48026baa4c824c60fb9256e384f"
+    },
+    {
+      "路径": "docs/架构设计.pdf",
+      "字节": 514185,
+      "SHA256": "e6377d75b4ecb2437175165cba0e5ddabb117f249d90b64630d04f6726196072"
+    },
+    {
+      "路径": "docs/测试报告.docx",
+      "字节": 333515,
+      "SHA256": "febfe4ab298dbb78e8c582a0f12240e3f6a285c4a9a6e3660ccdb2f13521c7f4"
+    },
+    {
+      "路径": "docs/测试报告.pdf",
+      "字节": 617064,
+      "SHA256": "aa2b33de84dc6b4341fc1f65485a722ea6b8fece867a980af7e32b5e7ab675b6"
+    },
+    {
+      "路径": "docs/测试证据.json",
+      "字节": 22336,
+      "SHA256": "409c67af0540f5fd63cb034ea242c99e4f7ee4252685d085cdb95eaf02b685c3"
+    },
+    {
+      "路径": "docs/需求说明.docx",
+      "字节": 120480,
+      "SHA256": "b36d22634cf896b96db7e69c656706ffc0a34137ec1651334fae57eb75a69a73"
+    },
+    {
+      "路径": "docs/需求说明.pdf",
+      "字节": 420966,
+      "SHA256": "de3bfa7aae4d60b0591dc7933732e3b8df62c31d52038f182e9c89d9ace15011"
+    },
+    {
+      "路径": "README.md",
+      "字节": 1223,
+      "SHA256": "9e3d40f3af257addd981f3954f25595f5e9f554ace87a58ba06f5fa581e77ab3"
+    },
+    {
+      "路径": "readme.txt",
+      "字节": 1434,
+      "SHA256": "4e92eae612d3f5141e4d21faa8ae8c04070fd052b38f908d887d9a848a5b3173"
+    },
+    {
+      "路径": "software/README.md",
+      "字节": 315,
+      "SHA256": "20d865faf8d7c746c2e03cae59b75fbaa312644e86699a71669c7620c34ded31"
+    },
+    {
+      "路径": "source/assets/icon.ico",
+      "字节": 32712,
+      "SHA256": "6fd21370957782be989c78c2fe4a0173ff301e15328dbc4db0da50250245fd5e"
+    },
+    {
+      "路径": "source/assets/icon.png",
+      "字节": 18820,
+      "SHA256": "79213729b3f8d2f7f9e403a0d690e2f79218149506478a9f0a7876814b0aba3c"
+    },
+    {
+      "路径": "source/assets/icon.svg",
+      "字节": 639,
+      "SHA256": "9258a861c33730fafcb83deddfd3e10e4c2fbc8aa56ccdbaccd872723fe57cff"
+    },
+    {
+      "路径": "source/engine.cjs",
+      "字节": 10078,
+      "SHA256": "ac49b256d0fca4870e85b9ea1c228be5703eb0f26e13616e06217f7cfb94095e"
+    },
+    {
+      "路径": "source/LICENSE",
+      "字节": 1068,
+      "SHA256": "811c64542b6b6ca33d65b6091187de4e97272b3fa8962204057231c4b2cef28e"
+    },
+    {
+      "路径": "source/main.cjs",
+      "字节": 9518,
+      "SHA256": "a423deda17141d436928d7b7e788251291730f0ec0fee657cebeb7d182a4b161"
+    },
+    {
+      "路径": "source/package.json",
+      "字节": 1666,
+      "SHA256": "52e7675f1f5c0b583da63811348dbf6d16df06cdf39bfb6059197605ab839a2a"
+    },
+    {
+      "路径": "source/pnpm-lock.yaml",
+      "字节": 87409,
+      "SHA256": "f5fac120e44d8249d72b183bcba38337437a8aa2f76a1fe63fccaa78a1a11df8"
+    },
+    {
+      "路径": "source/policy.cjs",
+      "字节": 4566,
+      "SHA256": "e78c3a098132c84723387d53923c0d4624e807f626fca4e4e1114d2c2068f759"
+    },
+    {
+      "路径": "source/preload.cjs",
+      "字节": 1600,
+      "SHA256": "106a1514a92de19c2e018f776a41c44867a8f3eeeeebb10eab8c45fb78422bd5"
+    },
+    {
+      "路径": "source/README.md",
+      "字节": 3774,
+      "SHA256": "527f03285a83f2953cb6814e8b94eb3bc57e5e59a2cf9868792b66811cf4a0a2"
+    },
+    {
+      "路径": "source/tests/desktop.cjs",
+      "字节": 6203,
+      "SHA256": "2a1ec0ac17d83d02305aef93a6222219be859b18492bc64e929b7d5cab4fc1ab"
+    },
+    {
+      "路径": "source/tests/functional.test.cjs",
+      "字节": 4747,
+      "SHA256": "d66fe352c4616d109fb9b42ecf91ac314e444fe55decf06a9fb1fbf4ee4c57f6"
+    },
+    {
+      "路径": "source/tests/portable.cjs",
+      "字节": 5985,
+      "SHA256": "a6a1e4039ef67a97c54ce51a8293c222af17c759a20a8a5a842e588a8e6b28f6"
+    },
+    {
+      "路径": "source/tests/unit.test.cjs",
+      "字节": 3634,
+      "SHA256": "a9f0fdbdf27068990ffed55adbf57027ea39224183b6bef578cf97631d594f09"
+    },
+    {
+      "路径": "source/THIRD_PARTY_NOTICES.txt",
+      "字节": 38871,
+      "SHA256": "da56c41eb1013578ef27f4d0037c05d1787ac60c75512923e5c20032e351973f"
+    },
+    {
+      "路径": "source/ui/app.js",
+      "字节": 11030,
+      "SHA256": "1d2aff35eee59e29eb3da779d3783c11353b4358a59e078f226278249c2cbaf3"
+    },
+    {
+      "路径": "source/ui/index.html",
+      "字节": 4987,
+      "SHA256": "5ce311bf3c5b1c64fc7e8198db34d14fd0a5d71787ffe73fe320c5e1eff95319"
+    },
+    {
+      "路径": "source/ui/style.css",
+      "字节": 8018,
+      "SHA256": "f5dc33264b3c8bdc1154e5a92fe1f10e4dd53749d843c98b1711034030362d97"
+    },
+    {
+      "路径": "source/worker.cjs",
+      "字节": 701,
+      "SHA256": "ac7d709c84132a1da733d047689cb72fe110ae71eccba7898a1063e3e5f3d4f0"
+    }
+  ],
+  "发布页大文件": [
+    {
+      "路径": "demo/演示视频.mp4",
+      "字节": 121885562,
+      "SHA256": "00af7b3d8472dea9904d9a83203a58a0a5401d25941f695abed69030569017a1",
+      "下载": "https://github.com/Lzt-arch/deepseek-lesson-projects-and-coursework/releases/download/jianzhuan-v1.0.1/jianzhuan-demo-1.0.1.mp4"
+    },
+    {
+      "路径": "software/简转.exe",
+      "字节": 130425246,
+      "SHA256": "ee350032f9d9d60aee3e40a6ae8d60811b28f3592c385baafbc50c709d055f34",
+      "下载": "https://github.com/Lzt-arch/deepseek-lesson-projects-and-coursework/releases/download/jianzhuan-v1.0.1/jianzhuan-1.0.1.exe"
+    }
+  ]
+}
