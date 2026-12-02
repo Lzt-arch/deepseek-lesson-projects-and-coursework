@@ -1,0 +1,3 @@
+
+# Preserve coursework evidence hashes and sample bytes
+comprehensive-assignment/** -text

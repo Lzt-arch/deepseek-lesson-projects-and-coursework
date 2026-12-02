@@ -350,5 +350,12 @@
       "字节": 593,
       "SHA256": "b22ebaf5141648c66e0aeaeb780699deebab38e276a45ad0f670f1a0faaef901"
     }
-  ]
+  ],
+  "清洁源码复现": {
+    "说明": "从不含node_modules的交付源码复制到独立目录，按锁文件离线安装并重跑底层测试",
+    "安装记录": "✓ Lockfile passes supply-chain policies (verified 9h ago)\nLockfile is up to date, resolution step is skipped\nProgress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +285\n++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\nPackages are hard linked from the content-addressable store to the virtual store.\n  Content-addressable store is at: E:\\.pnpm-store\\v11\n  Virtual store is at:             node_modules/.pnpm\nProgress: resolved 285, reused 285, downloaded 0, added 35\nProgress: resolved 285, reused 285, downloaded 0, added 220\nProgress: resolved 285, reused 285, downloaded 0, added 285, done\n\ndependencies:\n+ csv-parse 7.0.3\n+ pdf-lib 1.17.1\n+ pdfjs-dist 6.5.438\n+ sharp 0.35.6\n\ndevDependencies:\n+ electron 45.5.0\n+ electron-builder 26.18.1\n+ playwright 1.58.2\n\nDone in 3.3s using pnpm v11.25.0\n",
+    "测试输出": "✔ 真实透明PNG转JPG且保留原图 (61.8265ms)\n✔ 真实WebP转换与尺寸上限 (8.7233ms)\n✔ 两张图片合为两页PDF (33.4674ms)\n✔ PDF合并页数正确 (8.9707ms)\n✔ PDF提取保留填写顺序并去重 (6.822ms)\n✔ PDF页码越界拒绝 (3.2997ms)\nWarning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.\n✔ PDF文字层提取 (363.2009ms)\n✔ 扫描页无文字明确拒绝 (25.4123ms)\n✔ 损坏图片明确失败 (10.5349ms)\n✔ 文件被外部修改后拒绝 (20.7829ms)\n✔ 空文件拒绝 (1.5905ms)\n✔ 取消后不发布文件 (2.6463ms)\n✔ 并发保存同名不覆盖并清理临时目录 (32.6012ms)\n✔ CSV真实文件到JSON往返 (10.1341ms)\n✔ 页码范围按指定顺序去重 (15.966ms)\n✔ 拒绝零页 (0.6879ms)\n✔ 拒绝负页 (0.187ms)\n✔ 拒绝倒序 (0.173ms)\n✔ 拒绝越界 (0.2309ms)\n✔ 拒绝空范围 (0.3475ms)\n✔ 拒绝空段 (0.2916ms)\n✔ 拒绝小数 (0.2333ms)\n✔ 拒绝指数 (0.1926ms)\n✔ 拒绝非数字 (0.2414ms)\n✔ 拒绝超页数 (0.1488ms)\n✔ 拒绝长范围 (0.1726ms)\n✔ 质量范围不可越界 (0.3581ms)\n✔ 非法工具被拒绝 (0.1431ms)\n✔ 非法格式被拒绝 (0.1198ms)\n✔ 长边值不可小于64 (0.1043ms)\n✔ 输出基名移除路径和特殊字符 (0.4971ms)\n✔ 输出基名限制长度 (0.2814ms)\n✔ Windows设备名转义 (0.2204ms)\n✔ CSV带引号逗号、换行、前导零完整保留 (4.5103ms)\n✔ 拒绝CSV重复表头 (0.3806ms)\n✔ 拒绝CSV列数错误 (0.6033ms)\n✔ 拒绝CSV保留表头 (0.3256ms)\n✔ 拒绝CSV只有表头 (0.2812ms)\n✔ 无效UTF8不会被替代字符吞掉 (0.2049ms)\n✔ JSON转CSV包含BOM并覆盖字段并集 (0.7435ms)\n✔ JSON转CSV公式防护 (0.2395ms)\n✔ JSON嵌套结构拒绝 (0.196ms)\n✔ JSON空数组拒绝 (0.141ms)\n✔ JSON超过安全整数拒绝 (0.1494ms)\n✔ JSON原型字段拒绝 (0.1695ms)\n✔ JSON缺失字段不从Object原型取值 (0.214ms)\n✔ 常用限制是有限正整数 (0.1689ms)\n✔ JSON普通小数保留 (0.2047ms)\n✔ JSON大编号字符串保留 (0.1506ms)\n✔ JSON非有限指数拒绝 (0.1334ms)\n✔ JSON带UTF8 BOM接受 (0.2084ms)\n✔ 文本大小限制生效 (0.5746ms)\nℹ tests 52\nℹ suites 0\nℹ pass 52\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1039.8986\n",
+    "通过": 52,
+    "失败": 0
+  }
 }
